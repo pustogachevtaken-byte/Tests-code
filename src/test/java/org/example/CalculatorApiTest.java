@@ -14,7 +14,7 @@ import java.net.http.HttpResponse;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@RestController
+
 public class CalculatorApiTest {
     private final HttpClient client = HttpClient.newHttpClient();
     private final String baseUrl = "http://localhost:8081";
@@ -30,7 +30,7 @@ public class CalculatorApiTest {
     @Test
     @Description("Проверка сложения чисел через API")
     void testAddEndpoint() throws Exception {
-        HttpResponse<String> response = sendGet("/add?a=10&b=15");
+        HttpResponse<String> response = sendGet("/api/add?a=10&b=15");
         assertEquals(200, response.statusCode());
         assertEquals("25", response.body());
     }
