@@ -4,6 +4,8 @@ package org.example;
 import io.qameta.allure.Description;
 import io.qameta.allure.Step;
 import org.junit.jupiter.api.Test;
+import org.springframework.web.bind.annotation.RestController;
+
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -12,7 +14,7 @@ import java.net.http.HttpResponse;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-
+@RestController
 public class CalculatorApiTest {
     private final HttpClient client = HttpClient.newHttpClient();
     private final String baseUrl = "http://localhost:8081";
