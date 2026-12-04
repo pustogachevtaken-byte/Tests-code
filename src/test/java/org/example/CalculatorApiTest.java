@@ -28,7 +28,7 @@ public class CalculatorApiTest {
     @Test
     @Description("Проверка сложения чисел через API")
     void testAddEndpoint() throws Exception {
-        HttpResponse<String> response = sendGet("/api/add?a=10&b=15");
+        HttpResponse<String> response = sendGet("/add?a=10&b=15");
         assertEquals(200, response.statusCode());
         assertEquals("25", response.body());
     }
