@@ -2,7 +2,7 @@ ppeline{
    agent none
    parameters {
     string(
-        name: 'TEST_BRANCH_NAME',
+        name: 'TEST_BRANCH',
         defaultValue: 'master',
         description: 'Ветка репозитория с автотестами'
     )
