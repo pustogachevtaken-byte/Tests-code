@@ -33,7 +33,7 @@ public class UiTest {
 @Test
     public void test1(){
     driver.get(URL);
-    WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[idr='num1']")));
+    WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[id='num1']")));
 element.clear();
 element.sendKeys("5");
     WebElement element1 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[id='num2']")));
