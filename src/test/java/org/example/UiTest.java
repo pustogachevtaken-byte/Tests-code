@@ -33,10 +33,10 @@ public class UiTest {
 @Test
     public void test1(){
     driver.get(URL);
-    WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[placeholder='Первое число']")));
+    WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[idr='num1']")));
 element.clear();
 element.sendKeys("5");
-    WebElement element1 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[placeholder='Второе число']")));
+    WebElement element1 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[id='num2']")));
     element1.clear();
     element1.sendKeys("4");
 
