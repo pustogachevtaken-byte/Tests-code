@@ -10,6 +10,8 @@ pipeline{
     )
    }
    stages {
+      stage ('run parallel') {
+       parallel {
       stage ("run api test"){
           agent any
           tools {
@@ -43,6 +45,8 @@ pipeline{
                         stash name: 'allure-ui', includes: 'target/allure-results/**', allowEmpty: true
                    }
                 }
+      }
+      }
       }
    }
 post {
