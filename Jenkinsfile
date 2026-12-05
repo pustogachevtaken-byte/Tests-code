@@ -1,6 +1,12 @@
 ppeline{
    agent none
-
+   parameters {
+    string(
+        name: 'TEST_BRANCH_NAME',
+        defaultValue: 'master',
+        description: 'Ветка репозитория с автотестами'
+    )
+   }
    stages {
 
       stage ("run api test"){
