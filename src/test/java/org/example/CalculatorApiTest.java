@@ -41,6 +41,6 @@ public class CalculatorApiTest {
                 .uri(URI.create(baseUrl + path))
                 .GET()
                 .build();
-        return client.send(request, HttpResponse.BodyHandlers.ofString());
+        return client.send(request, HttpResponse.BodyHandlers.ofString()); //ergegege
     }
 }
