@@ -29,7 +29,7 @@ pipeline{
              }
           }
       }
-      stage ("run ui test"){
+      stage ("run ui chrome"){
       agent any
        tools {
                        maven "maven jenkins"
@@ -38,14 +38,31 @@ pipeline{
                                 expression { return params.ui }
                              }
                 steps {
-                    sh "mvn clean -Dtest=UiTest verify"
+                    sh "mvn clean -Dtest=UiTest -Dbrowser=chrome verify"
                 }
                 post {
                    always {
-                        stash name: 'allure-ui', includes: 'target/allure-results/**', allowEmpty: true
+                        stash name: 'allure-ui-chrome', includes: 'target/allure-results/**', allowEmpty: true
                    }
                 }
       }
+       stage('run ui edge') {
+                          agent any
+                          tools {
+                              maven 'maven jenkins'
+                          }
+                          when {
+                              expression { return params.ui }
+                          }
+                          steps {
+                              sh 'mvn clean -Dtest=UiTest -Dbrowser=edge verify'
+                          }
+                          post {
+                              always {
+                                  stash name: 'allure-ui-edge', includes: 'target/allure-results/**', allowEmpty: true
+                              }
+                          }
+                      }
       }
       }
    }
@@ -58,7 +75,8 @@ post {
             unstash 'allure-api'
          }
             if (params.ui){
-            unstash 'allure-ui'
+            unstash 'allure-ui-chrome'
+            unstash 'allure-ui-edge'
             }
          }
          allure ([
