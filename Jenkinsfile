@@ -64,6 +64,22 @@ post {
          allure ([
             reportBuildPolicy: 'ALWAYS', results: [[path: 'target/allure-results']]
          ])
+          withCredentials([
+                             string(credentialsId: 'TG_BOT_TOKEN', variable: 'BOT_TOKEN'),
+                             string(credentialsId: 'TG_CHAT_ID', variable: 'CHAT_ID')
+                         ]) {
+                             script {
+                                 def status = currentBuild.currentResult
+                                 def icon = (status == 'SUCCESS') ? '✅' : '❌'
+def tgUrl = "https://" + "api.telegram.org/bot\${BOT_TOKEN}/sendMessage"
+sh """
+    curl -s -X POST "${tgUrl}" \
+         -d "chat_id=\${CHAT_ID}" \
+         -d "text=${icon} *Сборка:* ${env.JOB_NAME} #${env.BUILD_NUMBER}%0A*Статус:* ${status}%0A*Ветка:* ${params.TEST_BRANCH}%0A*Allure:* ${env.BUILD_URL}allure" \
+         -d "parse_mode=Markdown"
+"""
+                             }
+                             }
       }
    }
  success {
